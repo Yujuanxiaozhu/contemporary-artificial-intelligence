@@ -1,0 +1,7 @@
+__pycache__/
+*.pt
+*.npz
+*.zip
+data/
+.venv/
+*.log
