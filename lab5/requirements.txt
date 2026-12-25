@@ -8,4 +8,7 @@ Pillow==11.2.1
 ftfy==6.3.1
 regex==2026.12.23
 tqdm==4.70.2
+transformers==4.51.3
+tokenizers==0.21.4
+huggingface-hub==0.34.4
 clip @ https://github.com/openai/CLIP/archive/a1d071733d7111c9c014f024669f959182114e33.zip

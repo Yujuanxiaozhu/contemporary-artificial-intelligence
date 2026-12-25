@@ -12,9 +12,11 @@ DIGEST = "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
 
 
 @torch.inference_mode()
-def run(archive, weights, cache):
+def run(archive, weights, cache, variant="base"):
+    assert variant in ("base","large")
+    digest=DIGEST if variant=="base" else "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
     with open(weights, "rb") as fp:
-        assert hashlib.file_digest(fp, "sha256").hexdigest() == DIGEST
+        assert hashlib.file_digest(fp, "sha256").hexdigest() == digest
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model, process = clip.load(weights, device=device, jit=False)
     model.eval()
@@ -42,10 +44,10 @@ def run(archive, weights, cache):
     with (OUT/"split.csv").open() as fp:
         assert ids == [r["guid"] for r in csv.DictReader(fp)]
     np.savez(cache, features=np.concatenate(features), ids=ids)
-    info = dict(weights=DIGEST, n=len(ids), truncated=sum(n>75 for n in lengths), max_tokens=max(lengths),
+    info = dict(weights=digest, n=len(ids), truncated=sum(n>75 for n in lengths), max_tokens=max(lengths),
                 device=device, seconds=round(time.time()-start,2))
     print(info)
-    (OUT/"encoder.json").write_text(json.dumps(info,indent=2))
+    (OUT/("encoder.json" if variant=="base" else "encoder_large.json")).write_text(json.dumps(info,indent=2))
 
 
 if __name__=="__main__":

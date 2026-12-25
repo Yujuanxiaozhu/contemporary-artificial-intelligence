@@ -11,3 +11,6 @@ results/validation.csv
 results/test_without_label.txt
 results/cv_predictions.csv
 results/cv_test.txt
+results/nested_oof.csv
+results/nested_test.txt
+results/nested_test_scores.csv
