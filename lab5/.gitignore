@@ -9,3 +9,5 @@ data/
 results/split.csv
 results/validation.csv
 results/test_without_label.txt
+results/cv_predictions.csv
+results/cv_test.txt
