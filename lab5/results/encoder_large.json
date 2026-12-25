@@ -1,0 +1,8 @@
+{
+  "weights": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "n": 4511,
+  "truncated": 32,
+  "max_tokens": 221,
+  "device": "cuda",
+  "seconds": 94.66
+}
