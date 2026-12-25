@@ -1,0 +1,27 @@
+{
+  "encoding": {
+    "gb18030": 1061,
+    "utf-8-sig": 3450
+  },
+  "train": {
+    "negative": 950,
+    "positive": 1913,
+    "neutral": 343
+  },
+  "val": {
+    "neutral": 76,
+    "negative": 243,
+    "positive": 475
+  },
+  "test": 511,
+  "train_unique_text_image": [
+    3854,
+    3968
+  ],
+  "shared_text_image": [
+    38,
+    10
+  ],
+  "groups": 3840,
+  "conflicting_groups": 34
+}
