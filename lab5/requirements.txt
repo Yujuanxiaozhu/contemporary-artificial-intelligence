@@ -1,0 +1,11 @@
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+numpy==1.26.4
+scikit-learn==1.6.1
+scipy==1.17.1
+Pillow==11.2.1
+ftfy==6.3.1
+regex==2026.12.23
+tqdm==4.70.2
+clip @ https://github.com/openai/CLIP/archive/a1d071733d7111c9c014f024669f959182114e33.zip

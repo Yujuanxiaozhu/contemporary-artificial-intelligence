@@ -5,3 +5,7 @@ __pycache__/
 data/
 .venv/
 *.log
+
+results/split.csv
+results/validation.csv
+results/test_without_label.txt
